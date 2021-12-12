@@ -115,6 +115,7 @@ The response does not appear to return the id of the Skylander being written, th
 * https://github.com/capull0/PortalPlugins
 * https://github.com/capull0/SkyDumper
 * https://github.com/silicontrip/SkyReader
+* https://github.com/Iskuri/Portal-of-Power-Hacks
 * https://nfc-bank.com/threads/2775-550-Skylanders-dumps-with-keys-ready-to-dump
 
 ### USB HID
