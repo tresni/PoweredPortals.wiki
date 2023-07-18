@@ -2,9 +2,9 @@
 
 ## Background
 
-Maximum buffer size is 16 bytes. Commands sent to the portal can be the minimize size necessary, though it is allowed to zero pad to 16 bytes.  All responses from the portal are sent with a 16 byte buffer, zero-padded when necessary. If you are using hidapi, the buffer will be 17 bytes and the 0th byte is set to `0` (the channel) and command start at the 1st byte.
+The maximum buffer size is 16 bytes. Commands sent to the portal can be the minimum size necessary, though it is allowed to zero pad to 16 bytes.  All responses from the portal are sent with a 16-byte buffer, zero-padded when necessary.  The 0th-byte acks the command sent (for most commands.)
 
-Response are a 0x20 byte buffer, zero-padded.  The 0th byte acks the command sent (for most commands.)
+If you are using hidapi, the buffer will be 17 bytes and the 0th byte is set to `0` (the channel) and the command starts at the 1st byte.
 
 ### Maximum Figures
 
@@ -22,7 +22,7 @@ Response are a 0x20 byte buffer, zero-padded.  The 0th byte acks the command sen
 | Command | `{ 'R', 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00 }` |
 | Response | `{ 'R', 02, 0a, 03, 02, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00 }` |
 
-The 4 byte sequence after the `R` (`0x52`) is unknown, but appears consistent based on device type.
+The 4-byte sequence after the `R` (`0x52`) contains a 2-byte device type and 2 unknown bytes that appear consistent for portal.
 
 | Portal | bytes|
 | --- | --- |
