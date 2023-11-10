@@ -2,9 +2,9 @@
 
 ## Background
 
-The maximum buffer size is 16 bytes. Commands sent to the portal can be the minimum size necessary, though it is allowed to zero pad to 16 bytes.  All responses from the portal are sent with a 16-byte buffer, zero-padded when necessary.  The 0th-byte acks the command sent (for most commands.)
+The maximum buffer size is 32 bytes for most portals. Commands sent to the portal can be the minimum size necessary, though it is allowed to zero pad.  All responses from the portal are sent with a 32-byte buffer, zero-padded when necessary.  The 0th-byte acks the command sent (for most commands.)
 
-If you are using hidapi, the buffer will be 17 bytes and the 0th byte is set to `0` (the channel) and the command starts at the 1st byte.
+If you are using hidapi, the buffer will be 33 bytes and the 0th byte is set to `0` (the channel) and the command starts at the 1st byte.
 
 ### Maximum Figures
 
